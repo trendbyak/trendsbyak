@@ -6,18 +6,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Trends by AK — sustainable luxury made affordable. Shop jewellery, scrunchies, hair accessories, gifts and anti-tarnish collections.">
+<meta name="description" content="Shop thoughtfully curated jewellery, anti-tarnish pieces, scrunchies, hair accessories and gifts at Trends by AK. Discover little luxuries for everyday style and special moments.">
 <meta name="theme-color" content="#f4eee5">
 
 <link rel="canonical" href="https://trendsbyak.in/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Trends by AK | Sustainable Luxury, Made Affordable">
-<meta property="og:description" content="Beautiful jewellery, scrunchies, hair accessories and thoughtful gifts.">
+<meta property="og:title" content="Trends by AK | Jewellery, Accessories & Little Luxuries">
+<meta property="og:description" content="Discover jewellery, anti-tarnish pieces, hair accessories and thoughtful gifts at Trends by AK.">
 <meta property="og:url" content="https://trendsbyak.in/">
 <meta property="og:site_name" content="Trends by AK">
 
-<title>Trends by AK | Sustainable Luxury, Made Affordable</title>
+<title>Trends by AK | Jewellery, Accessories & Little Luxuries</title>
 
 <link rel="icon" href="assets/logo.png">
 
@@ -1362,6 +1362,7 @@ h2 {
 }
 
 </style>
+<link rel="stylesheet" href="homepage-redesign.css">
 </head>
 
 
@@ -1416,7 +1417,7 @@ h2 {
         Cart (<span id="cartCount">0</span>)
     </a>
 
-    <a href="https://wa.me/919820000000" class="nav-whatsapp">
+    <a href="https://wa.me/918433998962" class="nav-whatsapp">
         WhatsApp
     </a>
 </nav>
@@ -1425,6 +1426,29 @@ h2 {
 
 
 <main>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero hero-editorial">
+    <div class="hero-content">
+        <p class="eyebrow">THE EVERYDAY LUXURY EDIT · TRENDS BY AK</p>
+        <h1>Little details.<br><em>A lovely difference.</em></h1>
+        <p class="hero-text">Jewellery, hair accessories and thoughtful finds that make getting ready feel a little more special. Discover pieces you’ll reach for, again and again.</p>
+        <div class="hero-actions">
+            <a href="shop.html" class="btn btn-dark">Explore the collection <span aria-hidden="true">↗</span></a>
+            <a href="#categories" class="hero-text-link">Find your favourite category <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span>Everyday favourites</span><span>Gift-worthy finds</span><span>Bulk gifting available</span></div>
+    </div>
+    <div class="hero-art" aria-label="Trends by AK jewellery styling photograph">
+        <img src="Gemini_Generated_Image_4ufbk84ufbk84ufb.png" alt="Elegant pearl and colourful stone necklace styled for an occasion" fetchpriority="high">
+        <div class="hero-image-caption"><span>THE LITTLE LUXURY EDIT</span><strong>Made to be worn<br>and loved.</strong></div>
+        <div class="hero-stamp"><span>AK</span><small>CURATED<br>WITH LOVE</small></div>
+    </div>
+</section>
 
 
 <!-- =====================================================
@@ -1532,6 +1556,21 @@ h2 {
 
 </section>
 
+
+<!-- =====================================================
+     BRAND EDIT
+===================================================== -->
+<section class="brand-edit" aria-label="The Trends by AK edit">
+    <div class="brand-edit-image">
+        <img src="003_In_a_studio_photography_style_a_collection_of_3DouoAJ4.png" alt="A colourful selection of soft scrunchies" loading="lazy">
+    </div>
+    <div class="brand-edit-copy">
+        <p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p>
+        <h2>Your style, your little <em>signature.</em></h2>
+        <p>From a finishing touch for your everyday look to a thoughtful gift for someone special, find pieces that feel like you.</p>
+        <a href="shop.html" class="text-link">Discover your next favourite <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
 
 <!-- =====================================================
      COLLECTIONS
@@ -1967,7 +2006,7 @@ function addToCart(product) {
                 product.sale_price,
 
             image:
-                (Array.isArray(product.image_urls)&&product.image_urls[0]) || product.image_url || "",
+                product.image_url || "",
 
             image_url:
                 product.image_url || "",
@@ -2020,78 +2059,153 @@ function addToCart(product) {
 
 async function loadCategories() {
 
-    const grid = document.getElementById("categoryGrid");
+    const grid =
+        document.getElementById("categoryGrid");
+
     if (!grid) return;
 
     try {
 
-        const { data, error } = await db
-            .from("categories")
-            .select("id,name,thumbnail_url,display_order")
-            .order("display_order", { ascending: true })
-            .order("name", { ascending: true });
+        const { data, error } =
+            await db
+                .from("products")
+                .select(
+                    "id,name,category,image_url,status,created_at"
+                )
+                .eq("status", "active")
+                .not("category", "is", null)
+                .order("created_at", {
+                    ascending: false
+                });
 
         if (error) throw error;
 
-        const categories = data || [];
+        const products = data || [];
+
+        const categories = [];
+
+        const seen =
+            new Set();
+
+        products.forEach(product => {
+
+            const name =
+                String(
+                    product.category || ""
+                ).trim();
+
+            if (!name) return;
+
+            const key =
+                name.toLowerCase();
+
+            if (seen.has(key)) return;
+
+            seen.add(key);
+
+            categories.push({
+
+                name: name,
+
+                image:
+                    product.image_url || ""
+
+            });
+
+        });
+
 
         if (!categories.length) {
+
             grid.innerHTML = `
                 <div class="loading">
                     Categories will appear here once products are available.
                 </div>
             `;
+
             return;
         }
 
-        grid.innerHTML = categories.map(category => {
 
-            const name = escapeHtml(category.name || "Category");
-            const rawImage = String(category.thumbnail_url || "").trim();
+        grid.innerHTML =
+            categories
+                .map(category => {
 
-            // Older product images were sometimes saved as http:// URLs.
-            // The homepage is HTTPS, so upgrade those URLs to HTTPS to avoid
-            // browser mixed-content blocking.
-            const image = escapeHtml(
-                rawImage.replace(/^http:\/\//i, "https://")
-            );
+                    const name =
+                        escapeHtml(
+                            category.name
+                        );
 
-            const url =
-                "shop.html?category=" +
-                encodeURIComponent(category.name || "");
+                    const image =
+                        escapeHtml(
+                            category.image
+                        );
 
-            return `
-                <a class="category-card" href="${url}">
-                    <div class="category-image">
-                        ${image ? `
-                            <img
-                                src="${image}"
-                                alt="${name}"
-                                loading="lazy"
-                                onerror="
-                                    this.style.display='none';
-                                    this.nextElementSibling.style.display='flex';
-                                ">
-                        ` : ""}
+                    const url =
+                        "shop.html?category=" +
+                        encodeURIComponent(
+                            category.name
+                        );
 
-                        <div
-                            class="category-fallback"
-                            style="${image ? "display:none;" : "display:flex;"}">
-                            ${escapeHtml(
-                                String(category.name || "A").charAt(0).toUpperCase()
-                            )}
-                        </div>
-                    </div>
+                    return `
 
-                    <h3>${name}</h3>
-                </a>
-            `;
+                        <a
+                            class="category-card"
+                            href="${url}">
 
-        }).join("");
+                            <div class="category-image">
+
+                                ${
+                                    image
+                                    ?
+                                    `
+                                    <img
+                                        src="${image}"
+                                        alt="${name}"
+                                        loading="lazy"
+                                        onerror="
+                                            this.style.display='none';
+                                            this.nextElementSibling.style.display='flex';
+                                        ">
+                                    `
+                                    :
+                                    ""
+                                }
+
+                                <div
+                                    class="category-fallback"
+                                    style="${
+                                        image
+                                        ? "display:none;"
+                                        : "display:flex;"
+                                    }">
+
+                                    ${escapeHtml(
+                                        category.name
+                                            .charAt(0)
+                                            .toUpperCase()
+                                    )}
+
+                                </div>
+
+                            </div>
+
+                            <h3>
+                                ${name}
+                            </h3>
+
+                        </a>
+                    `;
+
+                })
+                .join("");
 
     } catch (error) {
 
-        console.error("Category loading error:", error);
+        console.error(
+            "Category loading error:",
+            error
+        );
 
         grid.innerHTML = `
             <div class="loading">
@@ -2121,10 +2235,9 @@ async function loadNewLaunches() {
             await db
                 .from("products")
                 .select(
-                    "id,name,price,sale_price,category,image_url,image_urls,status,stock,created_at"
+                    "id,name,price,sale_price,category,image_url,status,created_at"
                 )
                 .eq("status", "active")
-                .gt("stock", 0)
                 .order("created_at", {
                     ascending: false
                 })
@@ -2137,9 +2250,9 @@ async function loadNewLaunches() {
                 .filter(
                     product =>
                         Number(
-                            product.sale_price > 0
-                                ? product.sale_price
-                                : product.price ?? 0
+                            product.sale_price ??
+                            product.price ??
+                            0
                         ) > 0
                 );
 
@@ -2177,10 +2290,10 @@ async function loadNewLaunches() {
                             "Trends by AK"
                         );
 
-                    const imageUrls = [...(Array.isArray(product.image_urls) ? product.image_urls : []), ...(product.image_url ? [product.image_url] : [])].filter(Boolean);
-
-                    const image = escapeHtml(imageUrls[0] || "");
-                    const fallbacks = escapeHtml(JSON.stringify(imageUrls.slice(1)));
+                    const image =
+                        escapeHtml(
+                            product.image_url || ""
+                        );
 
                     const mrp =
                         Number(
@@ -2228,7 +2341,6 @@ async function loadNewLaunches() {
                                     `
                                     <img
                                         src="${image}"
-                                        data-fallbacks="${fallbacks}"
                                         alt="${name}"
                                         loading="lazy"
                                         onerror="
@@ -2639,72 +2751,206 @@ async function loadReviews() {
 
 async function loadInstagram(){
 
-    const grid = document.getElementById("instagramGrid");
+    const grid =
+        document.getElementById(
+            "instagramGrid"
+        );
+
     if (!grid) return;
 
     try {
-        const { data: posts, error } = await db
-            .from("instagram_reels")
-            .select("id,reel_url,title,caption,thumbnail_url,is_active,display_order")
-            .eq("is_active", true)
-            .order("display_order", { ascending: true })
-            .limit(6);
 
-        if (error) throw error;
+        /* -------------------------------------------------
+           Get Instagram posts
+        ------------------------------------------------- */
 
-        const instagramPosts = posts || [];
+        const { data: posts, error: postsError } =
+            await db
+                .from("instagram_reels")
+                .select(
+                    "id,reel_url,title,caption,thumbnail_url,is_active,display_order"
+                )
+                .eq(
+                    "is_active",
+                    true
+                )
+                .order(
+                    "display_order",
+                    {
+                        ascending: true
+                    }
+                )
+                .limit(6);
+
+        if (postsError) throw postsError;
+
+
+        const instagramPosts =
+            posts || [];
+
 
         if (!instagramPosts.length) {
+
             renderInstagramFallback();
+
             return;
         }
 
-        /*
-           Instagram thumbnails are managed manually from Admin.
-           Do NOT replace a missing thumbnail with a product image.
-           This keeps this section independent from the product catalogue.
-        */
 
-        grid.innerHTML = instagramPosts.map(post => {
-            const url = escapeHtml(post.reel_url || "https://www.instagram.com/trendsbyak/");
-            const title = escapeHtml(post.title || "Trends by AK");
-            const thumb = escapeHtml(post.thumbnail_url || "");
+        /* -------------------------------------------------
+           Get product images
 
-            return `
-                <a
-                    class="instagram-card"
-                    href="${url}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="View Trends by AK reel on Instagram">
+           These are used as beautiful temporary
+           thumbnails until Meta/Instagram API is connected.
+        ------------------------------------------------- */
 
-                    ${
-                        thumb
-                        ? `
-                            <img
-                                src="${thumb}"
-                                alt="${title}"
-                                loading="lazy"
-                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-
-                            <div class="instagram-placeholder" style="display:none;">
-                                <strong>@trendsbyak</strong>
-                                <span>View Instagram</span>
-                            </div>
-                        `
-                        : `
-                            <div class="instagram-placeholder">
-                                <strong>@trendsbyak</strong>
-                                <span>View Instagram</span>
-                            </div>
-                        `
+        const { data: products } =
+            await db
+                .from("products")
+                .select(
+                    "id,name,image_url,status,created_at"
+                )
+                .eq(
+                    "status",
+                    "active"
+                )
+                .not(
+                    "image_url",
+                    "is",
+                    null
+                )
+                .order(
+                    "created_at",
+                    {
+                        ascending: false
                     }
-                </a>
-            `;
-        }).join("");
+                )
+                .limit(12);
+
+
+        const productImages =
+            (products || [])
+                .map(
+                    product =>
+                        product.image_url
+                )
+                .filter(Boolean);
+
+
+        /* -------------------------------------------------
+           Build Instagram grid
+        ------------------------------------------------- */
+
+        grid.innerHTML =
+            instagramPosts
+                .map((post, index) => {
+
+                    const url =
+                        escapeHtml(
+                            post.reel_url ||
+                            "https://www.instagram.com/trendsbyak/"
+                        );
+
+                    const title =
+                        escapeHtml(
+                            post.title ||
+                            "Trends by AK"
+                        );
+
+                    /*
+                       Priority:
+
+                       1. Real Instagram thumbnail
+                       2. Existing product image
+                       3. Elegant fallback
+                    */
+
+                    const thumbnail =
+                        post.thumbnail_url ||
+                        productImages[
+                            index %
+                            Math.max(
+                                productImages.length,
+                                1
+                            )
+                        ] ||
+                        "";
+
+
+                    const thumb =
+                        escapeHtml(
+                            thumbnail
+                        );
+
+
+                    return `
+
+                        <a
+                            class="instagram-card"
+                            href="${url}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View Trends by AK on Instagram">
+
+                            ${
+                                thumb
+                                ?
+                                `
+                                <img
+                                    src="${thumb}"
+                                    alt="${title}"
+                                    loading="lazy"
+                                    onerror="
+                                        this.style.display='none';
+                                        this.nextElementSibling.style.display='flex';
+                                    "
+                                >
+
+                                <div
+                                    class="instagram-placeholder"
+                                    style="display:none;">
+
+                                    <strong>
+                                        @trendsbyak
+                                    </strong>
+
+                                    <span>
+                                        View Instagram
+                                    </span>
+
+                                </div>
+                                `
+                                :
+                                `
+                                <div class="instagram-placeholder">
+
+                                    <strong>
+                                        @trendsbyak
+                                    </strong>
+
+                                    <span>
+                                        View Instagram
+                                    </span>
+
+                                </div>
+                                `
+                            }
+
+                        </a>
+
+                    `;
+
+                })
+                .join("");
+
 
     } catch (error) {
-        console.warn("Instagram loading:", error);
+
+        console.warn(
+            "Instagram loading:",
+            error
+        );
+
         renderInstagramFallback();
     }
 }
@@ -2993,15 +3239,11 @@ async function performProductSearch() {
             await db
                 .from("products")
                 .select(
-                    "id,name,price,sale_price,category,image_url,status,stock"
+                    "id,name,price,sale_price,category,image_url,status"
                 )
                 .eq(
                     "status",
                     "active"
-                )
-                .gt(
-                    "stock",
-                    0
                 )
                 .or(
                     `name.ilike.${safeQuery},category.ilike.${safeQuery}`
@@ -3206,7 +3448,9 @@ document.addEventListener(
     "DOMContentLoaded",
     () => {
 
-        updateCartCount();loadCategories();
+        updateCartCount();
+
+        loadCategories();
 
         loadNewLaunches();
 
@@ -3220,8 +3464,6 @@ document.addEventListener(
 );
 
 </script>
-<script src="promo-banner.js"></script>
 <script src="header-loader.js"></script>
-<script src="image-fallback.js"></script>
 </body>
 </html>
