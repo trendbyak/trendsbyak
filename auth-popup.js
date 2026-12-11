@@ -176,7 +176,7 @@
     });
 
     const { data: { session } } = await client.auth.getSession();
-    if (!session && !sessionStorage.getItem("tbk_guest_choice")) openAuth();
+    // Guest browsing enabled: do not automatically open the login popup.
 
     client.auth.onAuthStateChange((_event, newSession) => {
       if (newSession) {
