@@ -33,13 +33,13 @@
             <img src="${logoPath}" alt="Trends by AK" class="site-logo-image">
             <span class="brand-copy"><strong>Trends by AK</strong><small>Sustainable Luxury · Affordable</small></span>
         </a>
-        <button class="menu-toggle" id="globalMenuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a class="icon-link cart-icon-link" href="cart.html" aria-label="Cart" title="Cart">${icon.cart}<span class="cart-badge" id="cartCount">0</span><span class="sr-only">Cart</span></a><button class="menu-toggle" id="globalMenuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="main-nav" id="globalMainNav" aria-label="Main navigation">
             <a class="icon-link" href="${href("#home", "index.html#home")}" aria-label="Home" title="Home">${icon.home}<span class="sr-only">Home</span></a>
             <a class="icon-link" href="shop.html" aria-label="Shop" title="Shop">${icon.shop}<span class="sr-only">Shop</span></a>
             <div class="header-search-wrap"><div class="header-search">${icon.search}<input id="globalSearchInput" class="header-search-input" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products"></div><div id="globalSearchResults" class="header-search-results"></div></div>
             <a class="icon-link" href="account.html#wishlist" aria-label="Wishlist" title="Wishlist">${icon.wishlist}<span class="sr-only">Wishlist</span></a>
-            <a class="icon-link cart-icon-link" href="cart.html" aria-label="Cart" title="Cart">${icon.cart}<span class="cart-badge" id="cartCount">0</span><span class="sr-only">Cart</span></a>
+            
             <a class="icon-link" href="account.html" aria-label="Account" title="Account">${icon.account}<span class="sr-only">Account</span></a>
             <a class="icon-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${icon.instagram}<span class="sr-only">Instagram</span></a>
             <div class="more-menu"><button class="more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-haspopup="true">More ${icon.chevron}</button><div class="more-dropdown" id="moreDropdown"><a href="${href("#categories", "index.html#categories")}">Categories</a><a href="${href("#new-launches", "index.html#new-launches")}">New Launches</a><a href="${href("#collections", "collections.html")}">Collections</a><a href="${href("#reviews", "index.html#reviews")}">Reviews</a><a href="bulk-order.html">Bulk Orders</a><a href="track-order.html">Track Order</a><a href="${WHATSAPP_URL}" target="_blank" rel="noopener">WhatsApp</a><a href="policies.html">Policies</a><a href="contact.html">Contact Us</a></div></div>
@@ -65,7 +65,7 @@
     searchInput?.addEventListener("input",()=>renderResults(searchInput.value));
     document.addEventListener("click",e=>{if(!e.target.closest(".header-search-wrap"))results?.classList.remove("is-visible")});
     renderResults("");loadProducts();
-    function syncCartCount(){const badge=document.getElementById("cartCount");if(!badge)return;try{const cart=JSON.parse(localStorage.getItem("cart")||"[]");badge.textContent=Array.isArray(cart)?cart.reduce((sum,item)=>sum+Number(item.quantity||1),0):0;}catch(_){} }
+    function syncCartCount(){const badges=[document.getElementById("cartCount"),document.getElementById("mobileCartCount")].filter(Boolean);if(!badges.length)return;try{const raw=localStorage.getItem("trendsbyak_cart")||localStorage.getItem("cart")||"[]";const cart=JSON.parse(raw);const count=Array.isArray(cart)?cart.reduce((sum,item)=>sum+Number(item.quantity||1),0):0;badges.forEach(b=>b.textContent=count);}catch(_){badges.forEach(b=>b.textContent="0");}}
     syncCartCount();window.addEventListener("storage",syncCartCount);window.addEventListener("cartUpdated",syncCartCount);
 
     // Reliable anonymous visitor tracking. Uses one heartbeat every 20 seconds,
