@@ -1890,6 +1890,9 @@ const db =
         SUPABASE_KEY
     );
 
+// Share this page's Supabase client with the global header.
+window.supabaseClient = db;
+
 
 /* =========================================================
    HELPERS
