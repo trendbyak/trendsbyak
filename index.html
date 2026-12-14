@@ -572,6 +572,43 @@ h2 {
     gap: 25px;
 }
 
+/* Reserve the space occupied by asynchronously populated homepage grids.
+   These minimums are based on the existing card aspect ratios and the
+   homepage's measured layout at tablet/desktop and mobile widths. */
+.category-grid {
+    min-height: 520px;
+}
+
+.new-launches-grid {
+    min-height: 900px;
+}
+
+.collection-grid {
+    min-height: 760px;
+}
+
+.instagram-grid {
+    min-height: 210px;
+}
+
+#reviewsGrid {
+    min-height: 300px;
+}
+
+@media (max-width: 900px) {
+    .category-grid { min-height: 660px; }
+    .new-launches-grid { min-height: 880px; }
+    .collection-grid { min-height: 780px; }
+}
+
+@media (max-width: 600px) {
+    .category-grid { min-height: 430px; }
+    .new-launches-grid { min-height: 850px; }
+    .collection-grid { min-height: 900px; }
+    .instagram-grid { min-height: 190px; }
+    #reviewsGrid { min-height: 300px; }
+}
+
 .product-card {
     min-width: 0;
 }
@@ -1363,7 +1400,7 @@ h2 {
 
 @media(max-width:600px){.hero{min-height:0;padding:38px 0 30px}.hero-content{width:90%;margin:0 auto}.hero-art{min-height:230px}.section{padding:38px 5%}.section-heading{margin-bottom:22px}.new-launches-grid{gap:14px 10px}}
 </style>
-<link rel="stylesheet" href="homepage-redesign.css">
+<!-- Homepage redesign styles are maintained in style.css. -->
 </head>
 
 
@@ -1511,10 +1548,10 @@ h2 {
 ===================================================== -->
 <section class="brand-edit" aria-label="The Trends by AK edit">
     <div class="brand-edit-image">
-        <img src="003_In_a_studio_photography_style_a_collection_of_3DouoAJ4.png" alt="A colourful selection of soft scrunchies" loading="lazy">
+        <img src="003_In_a_studio_photography_style_a_collection_of_3DouoAJ4.webp" alt="A colourful selection of soft scrunchies" loading="lazy">
     </div>
     <div class="brand-edit-copy">
-        <p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p>
+        <p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p>git status --short
         <h2>Your style, your little <em>signature.</em></h2>
         <p>From a finishing touch for your everyday look to a thoughtful gift for someone special, find pieces that feel like you.</p>
         <a href="shop.html" class="text-link">Discover your next favourite <span aria-hidden="true">↗</span></a>
@@ -1887,8 +1924,19 @@ const SUPABASE_KEY =
 const db =
     window.supabase.createClient(
         SUPABASE_URL,
-        SUPABASE_KEY
+        SUPABASE_KEY,
+        {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false,
+                storageKey: "trendsbyak-public-data"
+            }
+        }
     );
+
+// Share this page's Supabase client with the global header.
+window.supabaseClient = db;
 
 
 /* =========================================================
@@ -2753,7 +2801,7 @@ async function loadInstagram(){
             await db
                 .from("instagram_reels")
                 .select(
-                    "id,reel_url,title,caption,thumbnail_url,is_active,display_order"
+                    "id,reel_url,title,caption,is_active,display_order"
                 )
                 .eq(
                     "is_active",
@@ -2783,10 +2831,11 @@ async function loadInstagram(){
 
 
         /* -------------------------------------------------
-           Get product images
+           Get lightweight product images for the grid.
 
-           These are used as beautiful temporary
-           thumbnails until Meta/Instagram API is connected.
+           Do not request thumbnail_url from instagram_reels:
+           older rows may contain large embedded base64 images,
+           which unnecessarily inflate the homepage API response.
         ------------------------------------------------- */
 
         const { data: products } =
@@ -2843,15 +2892,12 @@ async function loadInstagram(){
                         );
 
                     /*
-                       Priority:
-
-                       1. Real Instagram thumbnail
-                       2. Existing product image
-                       3. Elegant fallback
+                       Use a lightweight product image for the grid.
+                       The Instagram table's thumbnail_url is intentionally
+                       not fetched because legacy values may be base64 blobs.
                     */
 
                     const thumbnail =
-                        post.thumbnail_url ||
                         productImages[
                             index %
                             Math.max(

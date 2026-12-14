@@ -1,5 +1,3 @@
-(function(){"use strict";function addStyles(){if(document.getElementById("tbkCatalogFilterStyles"))return;var s=document.createElement("style");s.id="tbkCatalogFilterStyles";s.textContent=".tbk-catalog-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 22px}.tbk-catalog-filters select{height:42px;border:1px solid #ddd6cc;border-radius:10px;padding:0 34px 0 12px;background:#fff;color:#1d1b19;font:500 12px Arial,sans-serif;cursor:pointer}.tbk-catalog-filters label{font-size:11px;color:#777;font-weight:700;margin-right:4px}@media(max-width:700px){.tbk-catalog-filters{display:grid;grid-template-columns:1fr 1fr}.tbk-catalog-filters select{width:100%}}@media(max-width:430px){.tbk-catalog-filters{grid-template-columns:1fr}}";document.head.appendChild(s)}function get(){var grid=document.getElementById("shopProductGrid")||document.querySelector(".shop-product-grid,.product-grid");return grid?{grid:grid,cards:Array.from(grid.querySelectorAll(".shop-product-card,.product-card"))}:null}function cat(c){var e=c.querySelector(".shop-product-category,.product-category,[data-category]");return String(e?(e.dataset.category||e.textContent):"").trim().toLowerCase()}function name(c){return String((c.querySelector(".shop-product-info h3 a,.shop-product-info h3,h3 a,h3")||{}).textContent||"").trim()}function price(c){return Number(String((c.querySelector(".shop-price-row strong,.product-price,.price")||{}).textContent||"").replace(/[^0-9.]/g,""))||0}function setup(){var x=get();if(!x)return;addStyles();var bar=document.getElementById("tbkCatalogFilters");if(!bar){bar=document.createElement("div");bar.id="tbkCatalogFilters";bar.className="tbk-catalog-filters";bar.innerHTML='<label>Category <select id="tbkCategoryFilter"><option value="all">All Categories</option></select></label><label>Sort by <select id="tbkShopSort"><option value="relevance">Relevance</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="newest">Newest</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label>';var t=document.querySelector(".shop-toolbar");if(t)t.insertAdjacentElement("afterend",bar);else x.grid.parentElement.insertBefore(bar,x.grid);document.getElementById("tbkCategoryFilter").onchange=apply;document.getElementById("tbkShopSort").onchange=apply}var cs=document.getElementById("tbkCategoryFilter");var current=cs.value;var set=new Set();x.cards.forEach(function(c){var v=cat(c);if(v)set.add(v)});cs.innerHTML='<option value="all">All Categories</option>'+Array.from(set).sort().map(function(v){return '<option value="'+v+'">'+v.replace(/\b\w/g,function(c){return c.toUpperCase()})+'</option>'}).join("");if(Array.from(cs.options).some(function(o){return o.value===current}))cs.value=current;apply()}function apply(){var x=get(),cs=document.getElementById("tbkCategoryFilter"),ss=document.getElementById("tbkShopSort");if(!x||!cs||!ss)return;x.cards.forEach(function(c){c.style.display=cs.value==="all"||cat(c)===cs.value?"":"none"});var visible=x.cards.filter(function(c){return c.style.display!=="none"});visible.sort(function(a,b){if(ss.value==="price-asc")return price(a)-price(b);if(ss.value==="price-desc")return price(b)-price(a);if(ss.value==="name-asc")return name(a).localeCompare(name(b));if(ss.value==="name-desc")return name(b).localeCompare(name(a));if(ss.value==="newest")return x.cards.indexOf(b)-x.cards.indexOf(a);return 0});visible.forEach(function(c){x.grid.appendChild(c)});var count=document.getElementById("shopCount");if(count)count.textContent=visible.length+" product"+(visible.length===1?"":"s")}function start(){setup();var x=get();if(x&&!window.tbkCatalogObserver){window.tbkCatalogObserver=new MutationObserver(function(){clearTimeout(window.tbkCatalogTimer);window.tbkCatalogTimer=setTimeout(setup,50)});window.tbkCatalogObserver.observe(x.grid,{childList:true})}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();setTimeout(start,250);setTimeout(start,750);setTimeout(start,1500)})();
-
 (function () {
   "use strict";
 
@@ -100,7 +98,7 @@
   function setup() {
     if (busy) return;
 
-    const data = get();
+    const data = getGrid();
     if (!data || !data.cards.length) return;
 
     addStyles();
@@ -174,7 +172,7 @@
   function apply() {
     if (busy) return;
 
-    const data = get();
+    const data = getGrid();
     const categorySelect = document.getElementById("tbkCategoryFilter");
     const sortSelect = document.getElementById("tbkShopSort");
 
@@ -256,7 +254,7 @@
   function start() {
     setup();
 
-    const data = get();
+    const data = getGrid();
 
     if (data) {
       watchGrid(data.grid);
