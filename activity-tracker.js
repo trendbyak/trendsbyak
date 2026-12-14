@@ -5,7 +5,7 @@ window.__TAK_ACTIVITY_TRACKER__=true;
 const SUPABASE_URL='https://ltxrycmreumoqfpcbwnb.supabase.co';
 const SUPABASE_KEY='sb_publishable_wdc4ImKB1f0Q-v4Po9DOwA_xIpPXHkh';
 if(!window.supabase)return;
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'tak-activity-tracker'}});
 const KEY='tak_activity_session',VIS='tak_activity_visitor',now=()=>new Date().toISOString();
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}catch{return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
