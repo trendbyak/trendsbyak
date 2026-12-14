@@ -572,6 +572,43 @@ h2 {
     gap: 25px;
 }
 
+/* Reserve the space occupied by asynchronously populated homepage grids.
+   These minimums are based on the existing card aspect ratios and the
+   homepage's measured layout at tablet/desktop and mobile widths. */
+.category-grid {
+    min-height: 520px;
+}
+
+.new-launches-grid {
+    min-height: 900px;
+}
+
+.collection-grid {
+    min-height: 760px;
+}
+
+.instagram-grid {
+    min-height: 210px;
+}
+
+#reviewsGrid {
+    min-height: 300px;
+}
+
+@media (max-width: 900px) {
+    .category-grid { min-height: 590px; }
+    .new-launches-grid { min-height: 720px; }
+    .collection-grid { min-height: 680px; }
+}
+
+@media (max-width: 600px) {
+    .category-grid { min-height: 430px; }
+    .new-launches-grid { min-height: 850px; }
+    .collection-grid { min-height: 900px; }
+    .instagram-grid { min-height: 190px; }
+    #reviewsGrid { min-height: 300px; }
+}
+
 .product-card {
     min-width: 0;
 }
