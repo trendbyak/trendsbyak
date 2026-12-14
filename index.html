@@ -928,108 +928,181 @@ h2 {
 
 
 /* =========================================================
-   BULK GIFTING — LIGHT EDITORIAL SECTION
+   BULK GIFTING — COMPACT EDITORIAL STRIP
 ========================================================= */
 
 .bulk-section {
     position: relative;
     overflow: hidden;
-    padding: 82px 8%;
+    padding: 54px 7%;
     display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
     align-items: center;
-    gap: 54px;
-    background: linear-gradient(135deg, #fbf7f0 0%, #f2e8dc 100%);
-    color: #30251f;
+    gap: 42px;
+    background:
+        radial-gradient(circle at 92% 10%, rgba(190,153,101,.16), transparent 28%),
+        linear-gradient(120deg, #fffaf3 0%, #f1e6d8 100%);
+    border-top: 1px solid rgba(178,138,80,.18);
+    border-bottom: 1px solid rgba(178,138,80,.18);
 }
 
-.bulk-section::before {
-    content: "";
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border: 1px solid rgba(160, 119, 75, .18);
-    border-radius: 50%;
-    right: -110px;
-    top: -160px;
-    pointer-events: none;
-}
-
-.bulk-copy { max-width: 680px; position: relative; z-index: 1; }
-.bulk-copy .eyebrow { color: #987044; letter-spacing: .16em; }
-.bulk-copy h2 {
-    margin: 12px 0 18px;
-    max-width: 620px;
-    color: #30251f;
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(36px, 4.5vw, 58px);
-    line-height: 1.12;
-}
-.bulk-copy h2 em { color: #a87945; font-weight: 500; }
-.bulk-copy > p:not(.eyebrow) { max-width: 590px; color: #6d5c50; line-height: 1.85; }
-.bulk-subheading { margin: 24px 0 10px; color: #47372d; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-.bulk-points { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 25px; }
-.bulk-points span {
-    padding: 9px 13px;
-    border: 1px solid #dfcbb5;
-    border-radius: 999px;
-    background: rgba(255,255,255,.62);
-    color: #594638;
-    font-size: 11px;
-}
-.bulk-visual {
-    min-height: 390px;
+.bulk-copy {
+    max-width: 720px;
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-content: center;
-    gap: 14px;
-    padding: 28px;
-    border: 1px solid rgba(174, 137, 98, .28);
-    border-radius: 26px;
-    background: rgba(255,255,255,.56);
-    box-shadow: 0 18px 50px rgba(83, 59, 39, .08);
+    z-index: 1;
 }
-.bulk-gift-tile {
-    min-height: 128px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    padding: 16px 10px;
-    border: 1px solid #eadccc;
-    border-radius: 18px;
-    background: #fffdf9;
-    text-align: center;
+
+.bulk-copy .eyebrow {
+    margin-bottom: 9px;
+    color: #987044;
+    letter-spacing: .16em;
 }
-.bulk-gift-tile span { font-size: 27px; }
-.bulk-gift-tile strong { color: #49382d; font-family: "Playfair Display", Georgia, serif; font-size: 16px; font-weight: 500; }
-.bulk-gift-tile small { color: #88776a; font-size: 10px; }
-.bulk-note {
-    grid-column: 1 / -1;
-    margin: 2px 0 0;
-    color: #8a6948;
+
+.bulk-copy h2 {
+    max-width: 650px;
+    margin: 0 0 13px;
+    color: #30251f;
     font-family: "Playfair Display", Georgia, serif;
-    font-size: 17px;
-    font-style: italic;
-    text-align: center;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.08;
 }
-.bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.bulk-actions .btn { text-decoration: none; }
+
+.bulk-copy > p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0;
+    color: #6d5c50;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.bulk-occasion-line {
+    margin: 18px 0 20px;
+    color: #796653;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.bulk-occasion-line strong {
+    margin-right: 5px;
+    color: #4c392b;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.bulk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.bulk-actions .btn {
+    min-height: 43px;
+    padding: 11px 19px;
+}
+
 .bulk-actions .bulk-whatsapp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 20px;
+    min-height: 43px;
+    padding: 10px 16px;
     border: 1px solid #bda17f;
     border-radius: 3px;
     color: #5a4533;
-    font-size: 13px;
-    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
     transition: background .2s ease, color .2s ease;
 }
-.bulk-actions .bulk-whatsapp:hover { background: #5a4533; color: #fff; }
+
+.bulk-actions .bulk-whatsapp:hover {
+    background: #5a4533;
+    color: #fff;
+}
+
+.bulk-visual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid rgba(174,137,98,.28);
+    border-radius: 20px;
+    background: rgba(255,255,255,.58);
+    box-shadow: 0 14px 38px rgba(83,59,39,.07);
+}
+
+.bulk-gift-tile {
+    min-height: 94px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 8px;
+    border: 1px solid #eadccc;
+    border-radius: 13px;
+    background: #fffdf9;
+    text-align: center;
+}
+
+.bulk-gift-tile span {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.bulk-gift-tile strong {
+    color: #49382d;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .bulk-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 48px 6%;
+    }
+    .bulk-visual {
+        max-width: 560px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .bulk-section {
+        padding: 42px 5%;
+        gap: 20px;
+    }
+    .bulk-copy h2 {
+        font-size: clamp(30px, 9vw, 40px);
+    }
+    .bulk-copy > p:not(.eyebrow) {
+        font-size: 13px;
+    }
+    .bulk-occasion-line {
+        margin: 14px 0 17px;
+        font-size: 10px;
+    }
+    .bulk-actions {
+        align-items: stretch;
+    }
+    .bulk-actions .btn,
+    .bulk-actions .bulk-whatsapp {
+        width: 100%;
+    }
+    .bulk-visual {
+        padding: 10px;
+        gap: 8px;
+    }
+    .bulk-gift-tile {
+        min-height: 82px;
+    }
+    .bulk-gift-tile strong {
+        font-size: 12px;
+    }
+}
+
 
 /* =========================================================
    ABOUT
@@ -1553,6 +1626,21 @@ h2 {
 
 
 <!-- =====================================================
+     BRAND EDIT
+===================================================== -->
+<section class="brand-edit" aria-label="The Trends by AK edit">
+    <div class="brand-edit-image">
+        <img src="003_In_a_studio_photography_style_a_collection_of_3DouoAJ4.webp" alt="A colourful selection of soft scrunchies" loading="lazy">
+    </div>
+    <div class="brand-edit-copy">
+        <p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p>git status --short
+        <h2>Your style, your little <em>signature.</em></h2>
+        <p>From a finishing touch for your everyday look to a thoughtful gift for someone special, find pieces that feel like you.</p>
+        <a href="shop.html" class="text-link">Discover your next favourite <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+
+<!-- =====================================================
      CATEGORIES
 ===================================================== -->
 
@@ -1630,74 +1718,58 @@ h2 {
 
         <div>
             <p class="eyebrow">FROM @TRENDSBYAK</p>
-<section class="bulk-section" id="bulk-orders">
+            <h2>A little Trends by AK on your feed.</h2>
+        </div>
 
-    <div class="bulk-copy">
-        <p class="eyebrow">THOUGHTFUL GIFTING · BEAUTIFULLY DONE</p>
-        <h2>Make every occasion<br><em>a little more special.</em></h2>
-        <p>
-            From intimate celebrations to grand gatherings, discover thoughtful
-            bulk gifts, return favours and curated hampers. Mix and match across
-            categories, explore different styles and let us help you find something
-            your guests, team or loved ones will remember.
+        <a href="https://www.instagram.com/trendsbyak/"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-light">
+            Follow @trendsbyak
+        </a>
+
+    </div>
+
+    <div class="instagram-grid" id="instagramGrid">
+
+        <a class="instagram-card"
+           href="https://www.instagram.com/trendsbyak/"
+           target="_blank"
+           rel="noopener">
+            <div class="instagram-placeholder">
+                <strong>@trendsbyak</strong>
+                <span>View Instagram</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWS
+===================================================== -->
+
+<section class="section reviews-section" id="reviews">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">CUSTOMER LOVE</p>
+            <h2>Pretty things. Happy customers.</h2>
+        </div>
+
+        <p class="section-intro">
+            A few words from the people who have shopped with us.
         </p>
 
-        <p class="bulk-subheading">For every moment worth celebrating</p>
-        <div class="bulk-points" aria-label="Occasions for bulk gifting">
-            <span>Weddings & engagements</span>
-            <span>Mehendi & haldi</span>
-            <span>Birthdays & anniversaries</span>
-            <span>Baby showers & naming ceremonies</span>
-            <span>Eid & Ramadan</span>
-            <span>Diwali & festive gifting</span>
-            <span>Housewarmings</span>
-            <span>Corporate & team events</span>
-            <span>School & family celebrations</span>
-            <span>Return favours & thank-you gifts</span>
-        </div>
-
-        <p class="bulk-subheading">A lovely variety to choose from</p>
-        <div class="bulk-points" aria-label="Bulk gifting product categories">
-            <span>Jewellery & accessories</span>
-            <span>Home décor</span>
-            <span>Kids’ gifts</span>
-            <span>Handmade treasures</span>
-            <span>Personalised keepsakes</span>
-            <span>Gift hampers</span>
-            <span>Festive goodies</span>
-        </div>
-
-        <div class="bulk-actions">
-            <a href="bulk-order.html" class="btn">Explore bulk gifting</a>
-            <a href="https://wa.me/918433998962" class="bulk-whatsapp" target="_blank" rel="noopener">Discuss your requirements on WhatsApp</a>
-        </div>
     </div>
 
-    <div class="bulk-visual" aria-label="A selection of gifting categories">
-        <div class="bulk-gift-tile">
-            <span aria-hidden="true">🎁</span>
-            <strong>Curated hampers</strong>
-            <small>Gifts made to delight</small>
-        </div>
-        <div class="bulk-gift-tile">
-            <span aria-hidden="true">✨</span>
-            <strong>Little keepsakes</strong>
-            <small>Thoughtful finishing touches</small>
-        </div>
-        <div class="bulk-gift-tile">
-            <span aria-hidden="true">🏡</span>
-            <strong>Home & living</strong>
-            <small>Lovely finds for every space</small>
-        </div>
-        <div class="bulk-gift-tile">
-            <span aria-hidden="true">🧸</span>
-            <strong>Kids & handmade</strong>
-            <small>Playful, personal and unique</small>
-        </div>
-        <p class="bulk-note">A little something meaningful, for everyone.</p>
-    </div>
+    <div class="reviews-grid" id="reviewsGrid">
 
-</section> class="loader"></div>
+        <div class="loading">
+            <div class="loader"></div>
             Loading customer reviews...
         </div>
 
@@ -1707,51 +1779,51 @@ h2 {
 
 
 <!-- =====================================================
-     BULK
+     BULK GIFTING
 ===================================================== -->
 
-<section class="bulk-section" id="bulk-orders">
+<section class="bulk-section" id="bulk-orders" aria-labelledby="bulk-title">
 
     <div class="bulk-copy">
-
-        <p class="eyebrow">FOR BUSINESSES · EVENTS · GIFTING</p>
-
-        <h2>
-            Need more than one?<br>
-            <em>Let's make it special.</em>
-        </h2>
-
+        <p class="eyebrow">THOUGHTFUL GIFTING · BEAUTIFULLY DONE</p>
+        <h2 id="bulk-title">A little something special for every occasion.</h2>
         <p>
-            Planning return gifts, wedding favours, corporate gifts,
-            boutique stock or a large event?
-            Get premium accessories and curated gifts at the best price
-            for bulk quantities.
+            Thoughtful bulk gifts, return favours and curated hampers for celebrations,
+            teams and boutiques — with a lovely mix of jewellery, home décor, kids’ gifts,
+            handmade finds, keepsakes and more.
         </p>
 
-        <div class="bulk-points">
-            <span>Bulk orders welcome</span>
-            <span>Custom gifting options</span>
-            <span>Quantity pricing</span>
+        <p class="bulk-occasion-line">
+            <strong>For</strong>
+            Weddings · Mehendi & haldi · Birthdays · Baby showers · Eid · Ramadan ·
+            Diwali · Housewarmings · Corporate & school events · Family celebrations
+        </p>
+
+        <div class="bulk-actions">
+            <a href="bulk-order.html" class="btn btn-dark">Explore bulk gifting</a>
+            <a href="https://wa.me/918433998962" class="bulk-whatsapp" target="_blank" rel="noopener">
+                Chat with us on WhatsApp ↗
+            </a>
         </div>
-
-        <a href="bulk-order.html" class="btn btn-light">
-            Enquire for bulk orders
-        </a>
-
     </div>
 
-    <div class="bulk-visual">
-
-        <div class="bulk-card">
-            <span class="bulk-number">25+</span>
-            <span class="bulk-label">pieces</span>
-            <small>bulk orders</small>
+    <div class="bulk-visual" aria-label="Gifting categories">
+        <div class="bulk-gift-tile">
+            <span aria-hidden="true">✧</span>
+            <strong>Jewellery & accessories</strong>
         </div>
-
-        <div class="floating-pill pill-one">Corporate gifts</div>
-        <div class="floating-pill pill-two">Return favours</div>
-        <div class="floating-pill pill-three">Boutique stock</div>
-
+        <div class="bulk-gift-tile">
+            <span aria-hidden="true">⌂</span>
+            <strong>Home & living</strong>
+        </div>
+        <div class="bulk-gift-tile">
+            <span aria-hidden="true">♡</span>
+            <strong>Kids & handmade</strong>
+        </div>
+        <div class="bulk-gift-tile">
+            <span aria-hidden="true">✦</span>
+            <strong>Hampers & keepsakes</strong>
+        </div>
     </div>
 
 </section>
