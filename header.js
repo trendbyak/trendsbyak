@@ -9,6 +9,23 @@
     const INSTAGRAM_URL = "https://www.instagram.com/trendsbyak/";
     const SUPABASE_URL = "https://ltxrycmreumoqfpcbwnb.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_wdc4ImKB1f0Q-v4Po9DOwA_xIpPXHkh";
+
+    // Create one shared client per page; search and activity tracking reuse it.
+    function getSupabaseClient() {
+        if (window.supabaseClient && typeof window.supabaseClient.from === "function") {
+            return window.supabaseClient;
+        }
+        if (!window.__trendsByAkSupabaseClient && window.supabase?.createClient) {
+            window.__trendsByAkSupabaseClient = window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_ANON_KEY
+            );
+        }
+        if (window.__trendsByAkSupabaseClient) {
+            window.supabaseClient = window.__trendsByAkSupabaseClient;
+        }
+        return window.supabaseClient || null;
+    }
     const logoPath = location.pathname.includes("/admin/") ? "../assets/logo.png" : "assets/logo.png";
     const root = document.querySelector(".site-header");
     if (!root) return;
@@ -59,7 +76,7 @@
     let products = [];
     let productsLoaded = false;
     function normaliseProduct(p){return{id:p.id||p.product_id||"",name:p.name||p.title||"Product",category:p.category||p.categories||"",price:p.sale_price??p.price??p.selling_price??"",image:p.image||p.image_url||p.main_image||p.thumbnail||"",slug:p.slug||p.id||"",description:p.description||"",tags:p.tags||"",collection:p.collection||""};}
-    async function loadProducts(){try{let client=window.supabaseClient;if(!client&&window.supabase?.createClient)client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);if(!client)throw new Error("Supabase client is unavailable");const{data,error}=await client.from("products").select("*");if(error)throw error;if(Array.isArray(data))products=data.map(normaliseProduct);}catch(error){console.warn("Global product search could not load products.",error);products=[];}productsLoaded=true;if(searchInput?.value.trim())renderResults(searchInput.value);}
+    async function loadProducts(){try{let client=getSupabaseClient();if(!client)throw new Error("Supabase client is unavailable");const{data,error}=await client.from("products").select("*");if(error)throw error;if(Array.isArray(data))products=data.map(normaliseProduct);}catch(error){console.warn("Global product search could not load products.",error);products=[];}productsLoaded=true;if(searchInput?.value.trim())renderResults(searchInput.value);}
     function escapeHtml(value){return String(value).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));}
     function renderResults(query){const q=query.trim().toLowerCase();if(!q){results.innerHTML="";results.classList.remove("is-visible");return;}if(!productsLoaded){results.innerHTML='<div class="search-empty">Searching products…</div>';results.classList.add("is-visible");return;}const matches=products.filter(p=>`${p.name} ${p.category} ${p.description} ${p.tags} ${p.collection}`.toLowerCase().includes(q)).slice(0,8);if(!matches.length){results.innerHTML=`<div class="search-empty">No results found for “${escapeHtml(query)}”.<div style="margin-top:10px"><a href="shop.html">View all shop products →</a></div></div>`;results.classList.add("is-visible");return;}results.innerHTML=matches.map(p=>`<a class="search-result" href="product.html?id=${encodeURIComponent(p.id||p.slug)}">${p.image?`<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">`:""}<span class="search-result-info"><span class="search-result-name">${escapeHtml(p.name)}</span><span class="search-result-category">${escapeHtml(p.category)}</span>${p.price!==""?`<span class="search-result-price">₹${escapeHtml(String(p.price))}</span>`:""}</span></a>`).join("");results.classList.add("is-visible");}
     searchInput?.addEventListener("input",()=>renderResults(searchInput.value));
@@ -71,7 +88,7 @@
     // Reliable anonymous visitor tracking. Uses one heartbeat every 20 seconds,
     // retries failed writes, and logs the real Supabase error for debugging.
     (function initActivityTracking(){
-        const client=(window.supabaseClient&&typeof window.supabaseClient.from==="function")?window.supabaseClient:(window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null);
+        const client=getSupabaseClient();
         if(!client){console.warn("Trends by AK activity tracker: Supabase client unavailable");return;}
         try{
             const getId=(storage,key,prefix)=>{let v=storage.getItem(key);if(!v){v=crypto.randomUUID?crypto.randomUUID():prefix+Date.now()+"_"+Math.random().toString(36).slice(2);storage.setItem(key,v);}return v;};
