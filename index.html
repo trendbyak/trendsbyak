@@ -2764,7 +2764,7 @@ async function loadInstagram(){
             await db
                 .from("instagram_reels")
                 .select(
-                    "id,reel_url,title,caption,thumbnail_url,is_active,display_order"
+                    "id,reel_url,title,caption,is_active,display_order"
                 )
                 .eq(
                     "is_active",
@@ -2794,10 +2794,11 @@ async function loadInstagram(){
 
 
         /* -------------------------------------------------
-           Get product images
+           Get lightweight product images for the grid.
 
-           These are used as beautiful temporary
-           thumbnails until Meta/Instagram API is connected.
+           Do not request thumbnail_url from instagram_reels:
+           older rows may contain large embedded base64 images,
+           which unnecessarily inflate the homepage API response.
         ------------------------------------------------- */
 
         const { data: products } =
@@ -2854,15 +2855,12 @@ async function loadInstagram(){
                         );
 
                     /*
-                       Priority:
-
-                       1. Real Instagram thumbnail
-                       2. Existing product image
-                       3. Elegant fallback
+                       Use a lightweight product image for the grid.
+                       The Instagram table's thumbnail_url is intentionally
+                       not fetched because legacy values may be base64 blobs.
                     */
 
                     const thumbnail =
-                        post.thumbnail_url ||
                         productImages[
                             index %
                             Math.max(
