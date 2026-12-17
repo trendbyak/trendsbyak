@@ -153,7 +153,8 @@ Deno.serve(async (req) => {
         discount_amount: discount,
       });
       if (redemptionErr) {
-        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", oldCount + 1);
+        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })
+          .eq("id", coupon.id).eq("used_count", oldCount + 1);
         throw redemptionErr;
       }
     }
