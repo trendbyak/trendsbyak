@@ -1,0 +1,50 @@
+name: Checkout safety checks
+
+on:
+  pull_request:
+    branches:
+      - fix/p0-repair-main
+    paths:
+      - "checkout.html"
+      - "admin/orders.js"
+      - "cod-order-success.html"
+      - "supabase/functions/create-cod-order/**"
+      - "supabase/functions/create-razorpay-order/**"
+      - "supabase/functions/verify-razorpay-payment/**"
+      - "supabase/migrations/**"
+      - ".github/workflows/checkout-safety-checks.yml"
+  push:
+    branches:
+      - feat/cod-checkout-stock-safety
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Type-check Supabase Edge Functions
+        run: |
+          deno check supabase/functions/create-cod-order/index.ts
+          deno check supabase/functions/create-razorpay-order/index.ts
+          deno check supabase/functions/verify-razorpay-payment/index.ts
+      - name: Check checkout and admin JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("checkout.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.I | re.S)
+          inline = [s for s in scripts if s.strip()]
+          if not inline:
+              raise SystemExit("No inline checkout script found")
+          for i, script in enumerate(inline):
+              pathlib.Path(f"/tmp/checkout-inline-{i}.js").write_text(script, encoding="utf-8")
+          print(f"Extracted {len(inline)} inline script(s)")
+          PY
+          for file in /tmp/checkout-inline-*.js; do node --check "$file"; done
+          node --check admin/orders.js
