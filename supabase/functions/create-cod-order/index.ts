@@ -175,6 +175,8 @@ Deno.serve(async (req) => {
     console.error(error);
     if (orderId) {
       await db.rpc("restore_order_stock", { p_order_id: orderId });
+      await db.from("coupon_redemptions").delete().eq("order_id", orderId);
+      await db.from("order_items").delete().eq("order_id", orderId);
       await db.from("orders").delete().eq("id", orderId);
     }
     return json({ error: error instanceof Error ? error.message : "Could not place your COD order." }, 400);
