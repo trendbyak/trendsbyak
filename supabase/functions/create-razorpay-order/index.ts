@@ -154,7 +154,7 @@ Deno.serve(async (req) => {
         discount_amount: discount,
       });
       if (redemptionErr) {
-        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() }).eq("id", coupon.id);
+        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", oldCount + 1);
         throw redemptionErr;
       }
     }
@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
       await db.from("orders").update({ payment_status: "failed", order_status: "cancelled" }).eq("id", order.id);
       if (coupon) {
         await db.from("coupon_redemptions").delete().eq("order_id", order.id).eq("coupon_id", coupon.id);
-        await db.from("coupons").update({ used_count: Number(coupon.used_count || 0), updated_at: new Date().toISOString() }).eq("id", coupon.id);
+        await db.from("coupons").update({ used_count: Number(coupon.used_count || 0), updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", Number(coupon.used_count || 0) + 1);
       }
       orderId = null;
       return json({ error: razor?.error?.description || "Could not start Razorpay payment." }, 502);
