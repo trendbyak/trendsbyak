@@ -58,6 +58,13 @@ Deno.serve(async (req) => {
       // Payment may already have been captured. Leave the order pending for manual review;
       // do not falsely report success or partially deduct inventory.
       console.error("Stock reservation failed after payment verification", stockError);
+      // Record the captured payment even though inventory needs manual review.
+      const { error: paidReviewError } = await db.from("orders").update({
+        gateway: "razorpay", gateway_payment_id: paymentId,
+        payment_status: "paid", order_status: "new", is_confirmed: false,
+        payment_method: "razorpay", updated_at: new Date().toISOString(),
+      }).eq("id", order.id).eq("payment_status", "pending");
+      if (paidReviewError) throw paidReviewError;
       return json({
         success: false,
         payment_received: true,
