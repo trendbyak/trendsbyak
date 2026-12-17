@@ -153,7 +153,7 @@ Deno.serve(async (req) => {
         discount_amount: discount,
       });
       if (redemptionErr) {
-        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() }).eq("id", coupon.id);
+        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", oldCount + 1);
         throw redemptionErr;
       }
     }
@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
     return json({
       success: true, order_id: order.id, order_number: order.order_number,
       total, subtotal, discount, shipping_fee: shipping, cod_fee: codFee,
-      redirect_url: `/order-confirmation.html?order=${encodeURIComponent(order.order_number)}`,
+      redirect_url: `/cod-order-success.html?order=${encodeURIComponent(order.order_number)}`,
     });
   } catch (error) {
     console.error(error);
