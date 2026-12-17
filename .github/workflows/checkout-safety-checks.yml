@@ -3,7 +3,7 @@ name: Checkout safety checks
 on:
   pull_request:
     branches:
-      - fix/p0-repair-main
+      - main
     paths:
       - "checkout.html"
       - "admin/orders.js"
@@ -15,7 +15,7 @@ on:
       - ".github/workflows/checkout-safety-checks.yml"
   push:
     branches:
-      - feat/cod-checkout-stock-safety
+      - feat/checkout-release-main
 
 jobs:
   syntax:
