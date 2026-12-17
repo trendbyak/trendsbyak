@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Received | Trends by AK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f7f4ef;color:#222;font:15px Arial,sans-serif}.card{width:100%;max-width:600px;background:#fff;border-radius:18px;padding:42px 28px;text-align:center;box-shadow:0 8px 30px #0000000d}.icon{font-size:48px}h1{color:#547653;margin:14px 0 8px}.muted{color:#666;line-height:1.65}.order{font-size:21px;font-weight:700;margin:22px 0}.btn{display:inline-block;margin:20px 6px 0;padding:13px 22px;border-radius:9px;background:#1d1d1d;color:#fff;text-decoration:none;font-weight:700}
+</style></head>
+<body><main class="card"><div class="icon">🎉</div><h1>Order received!</h1><p class="muted">Thank you for shopping with <strong>Trends by AK</strong>. Your Cash on Delivery order has been placed. Please keep the amount ready when your order arrives.</p><div class="order" id="orderNumber">Order received</div><p class="muted">You can track your order using your order number and phone number.</p><a id="track" class="btn" href="/track-order.html">Track my order</a><a class="btn" href="/">Continue shopping</a></main>
+<script>const p=new URLSearchParams(location.search),o=p.get('order')||'';if(o){document.getElementById('orderNumber').textContent='Order '+o;document.getElementById('track').href='/track-order.html?order='+encodeURIComponent(o)}localStorage.removeItem('trendsbyak_cart')</script>
+<script src="header-loader.js"></script></body></html>
