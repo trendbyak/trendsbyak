@@ -21,6 +21,9 @@ Deno.serve(async (req) => {
   if (!KEY_ID || !KEY_SECRET) return json({ error: "Razorpay credentials are not configured." }, 503);
 
   let orderId: string | null = null;
+  let reservedCouponId: string | number | null = null;
+  let reservedCouponCount: number | null = null;
+  let couponReservationActive = false;
   try {
     const body = await req.json();
     const items = Array.isArray(body.items) ? body.items : [];
@@ -153,8 +156,13 @@ Deno.serve(async (req) => {
         customer_email: String(customer.email || "").trim().toLowerCase() || null,
         discount_amount: discount,
       });
+      reservedCouponId = coupon.id;
+      reservedCouponCount = oldCount + 1;
+      couponReservationActive = true;
       if (redemptionErr) {
-        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", oldCount + 1);
+        await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })
+          .eq("id", coupon.id).eq("used_count", oldCount + 1);
+        couponReservationActive = false;
         throw redemptionErr;
       }
     }
@@ -170,7 +178,9 @@ Deno.serve(async (req) => {
       await db.from("orders").update({ payment_status: "failed", order_status: "cancelled" }).eq("id", order.id);
       if (coupon) {
         await db.from("coupon_redemptions").delete().eq("order_id", order.id).eq("coupon_id", coupon.id);
-        await db.from("coupons").update({ used_count: Number(coupon.used_count || 0), updated_at: new Date().toISOString() })\n          .eq("id", coupon.id).eq("used_count", Number(coupon.used_count || 0) + 1);
+        await db.from("coupons").update({ used_count: Number(coupon.used_count || 0), updated_at: new Date().toISOString() })
+          .eq("id", coupon.id).eq("used_count", Number(coupon.used_count || 0) + 1);
+        couponReservationActive = false;
       }
       orderId = null;
       return json({ error: razor?.error?.description || "Could not start Razorpay payment." }, 502);
@@ -185,6 +195,11 @@ Deno.serve(async (req) => {
   } catch (error) {
     console.error(error);
     if (orderId) {
+      if (couponReservationActive && reservedCouponId !== null && reservedCouponCount !== null) {
+        await db.from("coupon_redemptions").delete().eq("order_id", orderId).eq("coupon_id", reservedCouponId);
+        await db.from("coupons").update({ used_count: reservedCouponCount - 1, updated_at: new Date().toISOString() })
+          .eq("id", reservedCouponId).eq("used_count", reservedCouponCount);
+      }
       await db.from("orders").update({ payment_status: "failed", order_status: "cancelled" }).eq("id", orderId);
     }
     return json({ error: error instanceof Error ? error.message : "Checkout could not be started." }, 500);
