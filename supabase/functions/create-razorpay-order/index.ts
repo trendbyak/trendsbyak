@@ -151,14 +151,14 @@ Deno.serve(async (req) => {
         .eq("id", coupon.id).eq("used_count", oldCount).select("id").maybeSingle();
       if (updateCouponErr) throw updateCouponErr;
       if (!updated) throw new Error("This coupon was just used up. Please try again.");
+      reservedCouponId = coupon.id;
+      reservedCouponCount = oldCount + 1;
+      couponReservationActive = true;
       const { error: redemptionErr } = await db.from("coupon_redemptions").insert({
         coupon_id: coupon.id, order_id: order.id,
         customer_email: String(customer.email || "").trim().toLowerCase() || null,
         discount_amount: discount,
       });
-      reservedCouponId = coupon.id;
-      reservedCouponCount = oldCount + 1;
-      couponReservationActive = true;
       if (redemptionErr) {
         await db.from("coupons").update({ used_count: oldCount, updated_at: new Date().toISOString() })
           .eq("id", coupon.id).eq("used_count", oldCount + 1);
