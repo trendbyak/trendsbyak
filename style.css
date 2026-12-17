@@ -1,5 +1,5 @@
-
-/* Trends by AK — homepage editorial redesign
+﻿
+/* Trends by AK â€” homepage editorial redesign
    Loaded after the legacy homepage styles to keep existing page behaviour intact. */
 :root {
   --ak-ink: #28221f;
@@ -49,7 +49,7 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
 .hero-text-link, .text-link { color: var(--ak-espresso); font-size: 11px; font-weight: 700; letter-spacing: .45px; border-bottom: 1px solid rgba(69,53,47,.35); padding-bottom: 5px; }
 .hero-note { display: flex; flex-wrap: wrap; gap: 11px 22px; margin-top: 42px; color: #75685f; font-size: 10px; letter-spacing: .35px; }
 .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
-.hero-note span::before { content: "✳"; color: var(--ak-gold); font-size: 11px; }
+.hero-note span::before { content: "âœ³"; color: var(--ak-gold); font-size: 11px; }
 .hero-art { position: relative; justify-self: stretch; width: 100%; max-width: 590px; height: clamp(390px, 43vw, 560px); margin-left: auto; background: #e6d4c7; box-shadow: 22px 24px 0 rgba(255,255,255,.35); }
 .hero-art::before { content: ""; position: absolute; z-index: 1; inset: 14px; border: 1px solid rgba(255,255,255,.55); pointer-events: none; }
 .hero-art > img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 38%; }
@@ -194,8 +194,6 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
   .brand-edit-image { width: 100%; aspect-ratio: 4 / 5; }
   .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-
 /* Homepage layout consistency: keep sections and cards aligned across screens. */
 .section {
   width: 100%;
@@ -261,15 +259,18 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
 }
 .about-section {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1100px;
   margin-inline: auto;
   align-items: center;
+  gap: 38px;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 .about-section .about-image {
   display: block;
   min-width: 0;
   min-height: 0;
-  height: clamp(320px, 36vw, 460px);
+  height: 300px;
   overflow: hidden;
   background: #eee1ce;
 }
@@ -294,5 +295,14 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
   .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .instagram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reviews-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-section .about-image { height: min(82vw, 380px); }
+}
+@media (max-width: 768px) {
+  .about-section {
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .about-section .about-image {
+    height: 240px;
+  }
 }
