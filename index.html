@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="p:domain_verify" content="54f17140de35b2e569cb4b731230e86" />
@@ -928,7 +928,7 @@ h2 {
 
 
 /* =========================================================
-   BULK GIFTING — COMPACT EDITORIAL STRIP
+   BULK GIFTING â€” COMPACT EDITORIAL STRIP
 ========================================================= */
 
 .bulk-section {
@@ -1489,7 +1489,7 @@ h2 {
 }
 
 
-/* Trends by AK — editorial homepage hero */
+/* Trends by AK â€” editorial homepage hero */
 .hero.hero-editorial {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); align-items:center;
   gap:clamp(28px,5vw,76px); width:100%; min-height:clamp(520px,46vw,690px);
@@ -1509,7 +1509,7 @@ h2 {
 .hero-editorial .btn-dark {background:#352313; border-color:#352313}
 .hero-editorial .btn-light {background:transparent; border-color:#8e6a48; color:#352313}
 .hero-editorial .hero-note {display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:30px; color:#624c3b; font-size:10px; letter-spacing:.2px}
-.hero-editorial .hero-note span::before {content:"✧"; margin-right:7px; color:#a77d49}
+.hero-editorial .hero-note span::before {content:"âœ§"; margin-right:7px; color:#a77d49}
 .hero-editorial .hero-art {position:relative; justify-self:end; width:100%; max-width:650px; height:clamp(340px,39vw,535px); margin:0; background:#ead8c2; box-shadow:18px 20px 0 rgba(255,255,255,.34)}
 .hero-editorial .hero-art::before {content:""; position:absolute; z-index:1; inset:12px; border:1px solid rgba(255,255,255,.65); pointer-events:none}
 .hero-editorial .hero-art>img {display:block; width:100%; height:100%; object-fit:cover; object-position:center 42%}
@@ -1534,6 +1534,43 @@ h2 {
  .hero-editorial .hero-stamp {right:-9px; top:12px; width:64px; height:64px}
 }
 
+
+/* New full-width homepage banner */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  background: #f5d2ad;
+}
+.hero-banner > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.hero-banner .banner-link {
+  position: absolute;
+  display: block;
+  top: 69%;
+  height: 10%;
+  line-height: normal;
+  border-radius: 40px;
+}
+.hero-banner .banner-shop {
+  left: 5.47%;
+  width: 14.3%;
+}
+.hero-banner .banner-gifting {
+  left: 21.1%;
+  width: 17.2%;
+}
+.hero-banner .banner-link:focus-visible {
+  outline: 3px solid #352313;
+  outline-offset: 3px;
+}
 </style>
 <!-- Homepage redesign styles are maintained in style.css. -->
 </head>
@@ -1543,9 +1580,9 @@ h2 {
 
 <div class="announcement">
     Thoughtfully curated accessories
-    &nbsp;•&nbsp;
+    &nbsp;â€¢&nbsp;
     Bulk orders available
-    &nbsp;•&nbsp;
+    &nbsp;â€¢&nbsp;
     Order directly on WhatsApp
 </div>
 
@@ -1557,7 +1594,7 @@ h2 {
 
         <span class="brand-copy">
             <strong>Trends by AK</strong>
-            <small>Sustainable Luxury · Affordable</small>
+            <small>Sustainable Luxury Â· Affordable</small>
         </span>
     </a>
 
@@ -1583,7 +1620,7 @@ h2 {
         class="nav-search"
         id="searchButton"
         aria-label="Search products">
-        🔍 Search
+        ðŸ” Search
     </button>
 
     <a href="cart.html" class="nav-cart">
@@ -1605,27 +1642,17 @@ h2 {
      HERO
 ===================================================== -->
 
-<section class="hero hero-editorial" aria-labelledby="homepage-hero-title">
-  <div class="hero-content">
-    <p class="hero-brandline">TRENDS BY AK <span>·</span> JEWELLERY, ACCESSORIES & MORE</p>
-    <p class="eyebrow">LITTLE LUXURIES, MADE FOR YOU</p>
-    <h1 id="homepage-hero-title">A little luxury.<br><em>A lot of you.</em></h1>
-    <p class="hero-text">Thoughtfully curated jewellery and accessories for everyday moments and special occasions.</p>
-    <div class="hero-actions">
-      <a class="btn btn-dark" href="shop.html">Shop now <span aria-hidden="true">→</span></a>
-      <a class="btn btn-light" href="bulk-order.html">Explore gifting <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="hero-note" aria-label="Our highlights">
-      <span>Anti-tarnish jewellery</span>
-      <span>Affordable luxury</span>
-      <span>Made for gifting</span>
-    </div>
-  </div>
-  <div class="hero-art">
-    <img src="003_In_a_studio_photography_style_a_collection_of_3DouoAJ4.webp" alt="A curated collection of elegant gold-tone jewellery and accessories" fetchpriority="high" decoding="async">
-    <div class="hero-image-caption"><span>THE EVERYDAY EDIT</span><strong>Little details.<br>Lovely moments.</strong></div>
-    <div class="hero-stamp" aria-hidden="true"><span>AK</span><small>CURATED<br>WITH LOVE</small></div>
-  </div>
+<section class="hero-banner" aria-label="Trends by AK — Little luxuries">
+  <img
+    src="assets/homepage-banner.png"
+    alt="Trends by AK — A little luxury. A lot of you. Thoughtfully curated jewellery and accessories."
+    fetchpriority="high"
+    decoding="async"
+  >
+  <a class="banner-link banner-shop"
+     href="shop.html" aria-label="Shop now"></a>
+  <a class="banner-link banner-gifting"
+     href="bulk-order.html" aria-label="Explore gifting"></a>
 </section>
 
 
@@ -1846,43 +1873,43 @@ h2 {
 <section class="bulk-section" id="bulk-orders" aria-labelledby="bulk-title">
 
     <div class="bulk-copy">
-        <p class="eyebrow">THOUGHTFUL GIFTING · BEAUTIFULLY DONE</p>
+        <p class="eyebrow">THOUGHTFUL GIFTING Â· BEAUTIFULLY DONE</p>
         <h2 id="bulk-title">A little something special for every occasion.</h2>
         <p>
             Thoughtful bulk gifts, return favours and curated hampers for celebrations,
-            teams and boutiques — with a lovely mix of jewellery, home décor, kids’ gifts,
+            teams and boutiques â€” with a lovely mix of jewellery, home dÃ©cor, kidsâ€™ gifts,
             handmade finds, keepsakes and more.
         </p>
 
         <p class="bulk-occasion-line">
             <strong>For</strong>
-            Weddings · Mehendi & haldi · Birthdays · Baby showers · Eid · Ramadan ·
-            Diwali · Housewarmings · Corporate & school events · Family celebrations
+            Weddings Â· Mehendi & haldi Â· Birthdays Â· Baby showers Â· Eid Â· Ramadan Â·
+            Diwali Â· Housewarmings Â· Corporate & school events Â· Family celebrations
         </p>
 
         <div class="bulk-actions">
             <a href="bulk-order.html" class="btn btn-dark">Explore bulk gifting</a>
             <a href="https://wa.me/918433998962" class="bulk-whatsapp" target="_blank" rel="noopener">
-                Chat with us on WhatsApp ↗
+                Chat with us on WhatsApp â†—
             </a>
         </div>
     </div>
 
     <div class="bulk-visual" aria-label="Gifting categories">
         <div class="bulk-gift-tile">
-            <span aria-hidden="true">✧</span>
+            <span aria-hidden="true">âœ§</span>
             <strong>Jewellery & accessories</strong>
         </div>
         <div class="bulk-gift-tile">
-            <span aria-hidden="true">⌂</span>
+            <span aria-hidden="true">âŒ‚</span>
             <strong>Home & living</strong>
         </div>
         <div class="bulk-gift-tile">
-            <span aria-hidden="true">♡</span>
+            <span aria-hidden="true">â™¡</span>
             <strong>Kids & handmade</strong>
         </div>
         <div class="bulk-gift-tile">
-            <span aria-hidden="true">✦</span>
+            <span aria-hidden="true">âœ¦</span>
             <strong>Hampers & keepsakes</strong>
         </div>
     </div>
@@ -1980,7 +2007,7 @@ h2 {
 
                 <span class="brand-copy">
                     <strong>Trends by AK</strong>
-                    <small>Sustainable Luxury · Affordable</small>
+                    <small>Sustainable Luxury Â· Affordable</small>
                 </span>
 
             </a>
@@ -2035,7 +2062,7 @@ h2 {
     <div class="footer-bottom">
 
         <span>
-            © 2026 Trends by AK. All Rights Reserved.
+            Â© 2026 Trends by AK. All Rights Reserved.
         </span>
 
         <span>
@@ -2101,7 +2128,7 @@ function formatPrice(value) {
 
     const n = Number(value || 0);
 
-    return "₹" + n.toLocaleString("en-IN");
+    return "â‚¹" + n.toLocaleString("en-IN");
 }
 
 
@@ -2821,7 +2848,7 @@ async function loadReviews() {
                 <article class="review-card">
 
                     <div class="stars">
-                        ★★★★★
+                        â˜…â˜…â˜…â˜…â˜…
                     </div>
 
                     <p class="review-text">
@@ -2860,17 +2887,17 @@ async function loadReviews() {
 
                             <div class="stars">
                                 ${
-                                    "★".repeat(rating)
+                                    "â˜…".repeat(rating)
                                 }${
-                                    "☆".repeat(5-rating)
+                                    "â˜†".repeat(5-rating)
                                 }
                             </div>
 
                             <p class="review-text">
-                                “${escapeHtml(
+                                â€œ${escapeHtml(
                                     review.review_text ||
                                     ""
-                                )}”
+                                )}â€
                             </p>
 
                             <span class="review-name">
@@ -2904,7 +2931,7 @@ async function loadReviews() {
             <article class="review-card">
 
                 <div class="stars">
-                    ★★★★★
+                    â˜…â˜…â˜…â˜…â˜…
                 </div>
 
                 <p class="review-text">
@@ -3226,7 +3253,7 @@ document.addEventListener(
             addToCart(data);
 
             button.textContent =
-                "Added ✓";
+                "Added âœ“";
 
             setTimeout(() => {
 
