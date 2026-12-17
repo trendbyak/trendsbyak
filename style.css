@@ -110,7 +110,7 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
 .bulk-number { color: var(--ak-rose); font-family: var(--ak-serif); }
 .floating-pill { border-radius: 2px; }
 .about-section { background: #f3ece3; }
-.about-image { background: linear-gradient(135deg, rgba(69,53,47,.18), rgba(69,53,47,.03)), url("Gemini_Generated_Image_4ufbk84ufbk84ufb.png") center 38% / cover; }
+.about-image { background: linear-gradient(135deg, rgba(69,53,47,.18), rgba(69,53,47,.03)), url("assets/about-founder-family.webp") center 38% / cover; }
 .about-monogram { border-radius: 50%; }
 .whatsapp-cta { padding: 54px clamp(22px, 8vw, 110px); background: #e9d8d0; }
 .whatsapp-cta h2 em { color: var(--ak-rose); }
