@@ -110,7 +110,7 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
 .bulk-number { color: var(--ak-rose); font-family: var(--ak-serif); }
 .floating-pill { border-radius: 2px; }
 .about-section { background: #f3ece3; }
-.about-image { background: linear-gradient(135deg, rgba(69,53,47,.18), rgba(69,53,47,.03)), url("Gemini_Generated_Image_4ufbk84ufbk84ufb.png") center 38% / cover; }
+.about-image { background: linear-gradient(135deg, rgba(69,53,47,.18), rgba(69,53,47,.03)), url("assets/about-founder-family.webp") center 38% / cover; }
 .about-monogram { border-radius: 50%; }
 .whatsapp-cta { padding: 54px clamp(22px, 8vw, 110px); background: #e9d8d0; }
 .whatsapp-cta h2 em { color: var(--ak-rose); }
@@ -174,4 +174,23 @@ body { background: var(--ak-ivory); color: var(--ak-ink); font-family: var(--ak-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+
+/* Consistent responsive sizing for shared homepage rows and cards */
+.hero.hero-editorial, .trust-strip, .brand-edit, .section, .bulk-section, .whatsapp-cta { width: 100%; }
+.hero.hero-editorial > *, .brand-edit > *, .trust-strip > *, .section > *, .section-inner > * { min-width: 0; }
+.product-grid, .categories-grid, .collection-grid, .reviews-grid, .instagram-grid { align-items: stretch; }
+.product-card, .category-card, .collection-card, .review-card, .instagram-card { height: 100%; min-width: 0; }
+.product-image, .category-image { aspect-ratio: 1 / 1; overflow: hidden; }
+.product-image img, .category-image img { width: 100%; height: 100%; object-fit: cover; }
+.brand-edit-image { aspect-ratio: 4 / 5; height: auto; min-height: 0; }
+@media (max-width: 820px) {
+  .hero.hero-editorial { grid-template-columns: minmax(0, 1fr); }
+  .brand-edit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .hero-art { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .brand-edit-image { width: 100%; aspect-ratio: 4 / 5; }
+  .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
